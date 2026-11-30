@@ -286,7 +286,7 @@ public final class Mock {
     }
 
     public static void main(String[] args) throws Exception {
-        Map<String, String> a = new HashMap<>(Map.of("--schedule", "../data/schedule.bin", "--airlines", "../data/airlines.conf", "--port", "7700"));
+        Map<String, String> a = new HashMap<>(Map.of("--schedule", "data/schedule.bin", "--airlines", "data/airlines.conf", "--port", "7700"));
         for (int i = 0; i + 1 < args.length; i += 2) a.put(args[i], args[i + 1]);
         long t0 = System.nanoTime();
         Schedule s = Schedule.open(Path.of(a.get("--schedule")));

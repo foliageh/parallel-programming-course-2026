@@ -267,7 +267,7 @@ public final class Harness {
             try {
                 sock.connect(new InetSocketAddress(host, port));
             } catch (IOException e) {
-                throw new IOException("cannot connect to the airline mock at " + host + ":" + port + " (is ./run-mock.sh running?)", e);
+                throw new IOException("cannot connect to the airline mock at " + host + ":" + port + " (is .\\run-mock.ps1 running?)", e);
             }
             out = new BufferedWriter(new OutputStreamWriter(sock.getOutputStream(), StandardCharsets.US_ASCII));
             Thread t = new Thread(this::readLoop, "harness-control");
@@ -352,7 +352,7 @@ public final class Harness {
     }
 
     public static void main(String[] argv) throws Exception {
-        Map<String, String> a = new HashMap<>(Map.of("--data", "../data", "--host", "127.0.0.1", "--port", "7700",
+        Map<String, String> a = new HashMap<>(Map.of("--data", "data", "--host", "127.0.0.1", "--port", "7700",
                 "--seconds", "20", "--warmup", "5", "--connections", "8", "--impl", "lab3.StudentAggregator"));
         List<String> opts = new ArrayList<>();
         for (int i = 0; i < argv.length; i++) {
@@ -362,7 +362,7 @@ public final class Harness {
             else a.put(k, argv[++i]);
         }
         if (!a.containsKey("--rate") && !a.containsKey("--sweep")) {
-            System.err.println("usage: run.sh --impl <class> (--rate R | --sweep R1,R2,...) [--seconds 20] [--warmup 5] [--opt key=value]");
+            System.err.println("usage: .\\run.ps1 --impl <class> (--rate R | --sweep R1,R2,...) [--seconds 20] [--warmup 5] [--opt key=value]");
             System.exit(2);
         }
         Harness h = new Harness(a, opts);
