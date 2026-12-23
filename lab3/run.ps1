@@ -10,8 +10,15 @@ try {
     $forwarded = @(foreach ($a in $args) {
         if ($a -is [System.Array]) { $a -join ',' } else { [string]$a }
     })
-    & java -Xmx2g -cp $cp lab3.Harness --data data @forwarded
-    exit $LASTEXITCODE
+    $prevEap = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+        & java -Xmx2g -XX:+UseZGC -cp $cp lab3.Harness --data data @forwarded
+        $code = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $prevEap
+    }
+    exit $code
 } finally {
     Pop-Location
 }

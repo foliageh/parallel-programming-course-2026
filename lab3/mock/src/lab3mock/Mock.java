@@ -236,7 +236,8 @@ public final class Mock {
         }
 
         void readLoop() {
-            Thread writer = Thread.ofVirtual().start(this::writeLoop);
+            // Platform daemon thread avoids Windows WEPollPoller missed-wakeup stalls on JDK 25 virtual threads.
+            Thread writer = Thread.ofPlatform().daemon().start(this::writeLoop);
             try (BufferedReader in = new BufferedReader(new InputStreamReader(sock.getInputStream(), StandardCharsets.US_ASCII), 1 << 16)) {
                 String line;
                 while ((line = in.readLine()) != null) {
@@ -300,7 +301,7 @@ public final class Mock {
             while (true) {
                 Socket c = ss.accept();
                 c.setTcpNoDelay(true);
-                Thread.ofVirtual().start(m.new Conn(c)::readLoop);
+                Thread.ofPlatform().daemon().start(m.new Conn(c)::readLoop);
             }
         }
     }

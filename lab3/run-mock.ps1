@@ -31,7 +31,7 @@ try {
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     }
 
-    & java -Xmx3g -cp $outDir lab3mock.Mock --schedule data/schedule.bin --airlines data/airlines.conf @args
+    & java -Xmx3g -XX:+UseZGC -cp $outDir lab3mock.Mock --schedule data/schedule.bin --airlines data/airlines.conf @args
     exit $LASTEXITCODE
 } finally {
     Pop-Location
