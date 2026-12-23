@@ -1,5 +1,2 @@
-**/out/
+out/
 __pycache__/
-/ref-java/
-/ref-cpp/
-/TEACHER.md
